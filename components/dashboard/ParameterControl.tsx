@@ -85,12 +85,10 @@ function ParameterCard({
   const percentage = value * 100;
 
   // Sync external changes (such as slider updates) with the number input.
-  useEffect(() => {
-    if (!isFocused) {
-      setDraft(String(Number(percentage.toFixed(2))));
-    }
-  }, [percentage, isFocused]);
-
+  if (!isFocused && draft !== String(Number(percentage.toFixed(2)))) {
+    setDraft(String(Number(percentage.toFixed(2))));
+  }
+  
   function handleNumberChange(rawValue: string) {
     setDraft(rawValue);
 

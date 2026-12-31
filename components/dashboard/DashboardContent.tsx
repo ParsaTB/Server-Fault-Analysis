@@ -11,6 +11,7 @@ import { DashboardShell } from "../layout/DashboardShell";
 import { ParameterControls } from "./ParameterControl";
 import { MetricCards } from "./MetricCard";
 import { ProbabilityCharts } from "./ProbabilityCharts";
+import { ProbabilityTree } from "./ProbabilityTree";
 
 const DEFAULT_INPUTS: ProbabilityInputs = {
   faultProbability: 0.05,
@@ -62,6 +63,9 @@ export function DashboardContent() {
 
         {/* Charts */}
         <ProbabilityCharts results={results} />
+
+        {/* Tree */}
+        <ProbabilityTree results={results} />
       </div>
     </DashboardShell>
   );
